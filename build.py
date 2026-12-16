@@ -12,7 +12,8 @@ APPS = [("dolimpan", "Spin the Wheel · 돌림판"), ("seomyeong", "Signature Ma
         ("gakdo", "Bubble Level & Protractor · 수평계 · 각도기"), ("cheongyak", "청약 맞춤"),
         ("joyul", "Guitar Tuner · 기타 튜너"), ("haegil", "Sun Compass · 해길 나침반"),
         ("teolgi", "Speaker Cleaner: Water Eject · 스피커 물 빼기"),
-        ("ullim", "Sound Meter: Noise Log · 소음계 울림")]
+        ("ullim", "Sound Meter: Noise Log · 소음계 울림"),
+        ("hosu", "Ring Sizer · 반지 호수 재기")]
 CSS = ("body{margin:0;background:#f7f5f2;color:#222;font:16px/1.7 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}"
        "main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:24px;line-height:1.4}"
        "h2{font-size:19px;margin-top:36px;border-top:1px solid #ddd;padding-top:20px}a{color:#2b5bd7}")
