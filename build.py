@@ -27,7 +27,7 @@ def section(md: str) -> str:
                 break
             on = "개인정보처리방침" in line
             continue
-        if on:
+        if on and not line.lstrip().startswith(">"):  # 「>」 줄은 저장소 안 메모 — 공개 페이지에 넣지 않는다
             out.append(line)
     return "\n".join(out).strip()
 
