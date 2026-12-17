@@ -13,7 +13,8 @@ APPS = [("dolimpan", "Spin the Wheel · 돌림판"), ("seomyeong", "Signature Ma
         ("joyul", "Guitar Tuner · 기타 튜너"), ("haegil", "Sun Compass · 해길 나침반"),
         ("teolgi", "Speaker Cleaner: Water Eject · 스피커 물 빼기"),
         ("ullim", "Sound Meter: Noise Log · 소음계 울림"),
-        ("hosu", "Ring Sizer · 반지 호수 재기")]
+        ("hosu", "Ring Sizer · 반지 호수 재기"),
+        ("jjakpae", "Jjakpae · 짝패", "tichu")]  # (공개 폴더, 이름, 앱 저장소 폴더 — 다르면)
 CSS = ("body{margin:0;background:#f7f5f2;color:#222;font:16px/1.7 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}"
        "main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:24px;line-height:1.4}"
        "h2{font-size:19px;margin-top:36px;border-top:1px solid #ddd;padding-top:20px}a{color:#2b5bd7}")
@@ -70,8 +71,8 @@ def page(title: str, body: str) -> str:
 
 
 links = []
-for app, name in APPS:
-    md = fill(section((PROJ / app / "docs/store.md").read_text(encoding="utf-8")))
+for app, name, *repo in APPS:
+    md = fill(section((PROJ / (repo[0] if repo else app) / "docs/store.md").read_text(encoding="utf-8")))
     if CONTACT not in md:
         md += f"\n\nContact · 문의: {CONTACT}"
     elif "문의" not in md and re.search("[가-힣]", md):
@@ -83,4 +84,4 @@ for app, name in APPS:
     links.append(f'<li><a href="{app}/privacy.html">{html.escape(name)}</a></li>')
 (HERE / "index.html").write_text(page("Privacy policies · 개인정보처리방침",
     "<h1>Privacy policies · 개인정보처리방침</h1><ul>%s</ul><p>Contact · 문의: %s</p>" % ("".join(links), inline(CONTACT))), encoding="utf-8")
-print("ok", [a for a, _ in APPS])
+print("ok", [a[0] for a in APPS])
