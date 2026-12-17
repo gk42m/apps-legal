@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 PROJ = HERE.parent
 CONTACT = "seukkang@gmail.com"  # 월하참 처리방침과 같은 연락처
 APPS = [("dolimpan", "Spin the Wheel · 돌림판"), ("seomyeong", "Signature Maker · 서명 만들기"),
-        ("gakdo", "Bubble Level & Protractor · 수평계 · 각도기"), ("cheongyak", "청약 맞춤"),
+        ("gakdo", "Bubble Level & Protractor · 수평계 · 각도기"),
         ("joyul", "Guitar Tuner · 기타 튜너"), ("haegil", "Sun Compass · 해길 나침반"),
         ("teolgi", "Speaker Cleaner: Water Eject · 스피커 물 빼기"),
         ("ullim", "Sound Meter: Noise Log · 소음계 울림"),
