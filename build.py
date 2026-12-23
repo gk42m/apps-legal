@@ -14,6 +14,7 @@ APPS = [("dolimpan", "Spin the Wheel · 돌림판"), ("seomyeong", "Signature Ma
         ("teolgi", "Speaker Cleaner: Water Eject · 스피커 물 빼기"),
         ("ullim", "Sound Meter: Noise Log · 소음계 울림"),
         ("hosu", "Ring Sizer · 반지 호수 재기"),
+        ("byeotjari", "Light Spot · 볕자리"),
         ("jjakpae", "Jjakpae · 짝패", "tichu")]  # (공개 폴더, 이름, 앱 저장소 폴더 — 다르면)
 CSS = ("body{margin:0;background:#f7f5f2;color:#222;font:16px/1.7 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}"
        "main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:24px;line-height:1.4}"
