@@ -1,95 +1,71 @@
 #!/usr/bin/env python3
-"""앱별 개인정보처리방침 → GitHub Pages(gk42m/apps-legal).
-각 앱 저장소 docs/store.md 의 「## 개인정보처리방침…」 절을 읽어 <앱>/privacy.html 로. 연락 자리표시는 CONTACT 로 채운다.
-  python3 build.py   (이 폴더에 다시 쓴다)"""
-import html, re
+"""개인정보처리방침 공개 페이지를 만든다. 원문은 policies.py. `python3 build.py && python3 check.py` 뒤 푸시."""
+import html
+import re
 from pathlib import Path
 
+from policies import ADS, APPS, LISTED, UPDATED
+
 HERE = Path(__file__).resolve().parent
-PROJ = HERE.parent
 CONTACT = "seukkang@gmail.com"  # 월하참 처리방침과 같은 연락처
-APPS = [("dolimpan", "Spin the Wheel · 돌림판"), ("seomyeong", "Signature Maker · 서명 만들기"),
-        ("gakdo", "Bubble Level & Protractor · 수평계 · 각도기"),
-        ("joyul", "Guitar Tuner · 기타 튜너"), ("haegil", "Sun Compass · 해길 나침반"),
-        ("teolgi", "Speaker Cleaner: Water Eject · 스피커 물 빼기"),
-        ("ullim", "Sound Meter: Noise Log · 소음계 울림"),
-        ("hosu", "Ring Sizer · 반지 호수 재기"),
-        ("byeotjari", "Light Spot · 볕자리"),
-        ("semkkeut", "TabDone · 셈끝"),
-        ("oreum", "Floors Up · 오름"),
-        ("jatdae", "Price Yardstick · 잣대"),
-        ("pixlogic", "Papercraft Nonogram · 매일 그림 로직"),
-        ("nagado", "산책 날씨 · 나가도 돼?"),
-        ("jejari", "Overlap: Before & After Camera · 겹쳐찍기"),
-        ("ildangman", "Paper Swordsman · 성벽 검객"),
-        ("jjakpae", "Jjakpae · 짝패", "tichu")]  # (공개 폴더, 이름, 앱 저장소 폴더 — 다르면)
-CSS = ("body{margin:0;background:#f7f5f2;color:#222;font:16px/1.7 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}"
-       "main{max-width:760px;margin:0 auto;padding:32px 16px 64px}h1{font-size:24px;line-height:1.4}"
-       "h2{font-size:19px;margin-top:36px;border-top:1px solid #ddd;padding-top:20px}a{color:#2b5bd7}")
-
-
-def section(md: str) -> str:
-    out, on = [], False
-    for line in md.splitlines():
-        if line.startswith("## "):
-            if on:
-                break
-            on = "개인정보처리방침" in line
-            continue
-        if on and not line.lstrip().startswith(">"):  # 「>」 줄은 저장소 안 메모 — 공개 페이지에 넣지 않는다
-            out.append(line)
-    return "\n".join(out).strip()
-
-
-def fill(text: str) -> str:
-    # 자리표시 「(… 이메일 … 채움/채울 것/채운다)」 → 연락처
-    return re.sub(r"\((?:개발자 )?(?:연락 )?이메일[^)]*\)|\(개발자 연락 이메일[^)]*\)|\(연락 이메일[^)]*\)", CONTACT, text)
+CSS = ("body{margin:0;background:#fff;color:#222;font:16px/1.7 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}"
+       "main{max-width:680px;margin:0 auto;padding:40px 20px 80px}h1{font-size:26px;line-height:1.35;margin:0 0 6px}"
+       "h2{font-size:18px;margin:32px 0 8px}p{margin:0 0 12px;overflow-wrap:anywhere}.date{color:#666}nav{margin:0 0 32px;font-size:15px}"
+       "article+article{margin-top:72px;padding-top:48px;border-top:1px solid #ddd}ul{padding-left:20px}a{color:#1a56c4}"
+       "@media(prefers-color-scheme:dark){body{background:#141414;color:#e8e8e8}.date{color:#aaa}article+article{border-color:#333}a{color:#8ab4f8}}")
 
 
 def inline(s: str) -> str:
-    s = html.escape(s)
-    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = html.escape(s, quote=False)
     s = re.sub(r"(https?://[^\s)<,]+[^\s)<,.])", r'<a href="\1">\1</a>', s)
     return s.replace(html.escape(CONTACT), f'<a href="mailto:{CONTACT}">{CONTACT}</a>')
 
 
-def to_html(md: str) -> str:
-    out, para = [], []
-
-    def flush():
-        if para:
-            out.append("<p>%s</p>" % "<br>".join(inline(x) for x in para))
-            para.clear()
-
-    for line in md.splitlines():
-        if line.startswith("#"):
-            flush()
-            out.append("<h2>%s</h2>" % inline(line.lstrip("#").strip()))
-        elif not line.strip():
-            flush()
-        else:
-            para.append(line.strip())
-    flush()
-    return "\n".join(out)
-
-
-def page(title: str, body: str) -> str:
-    return (f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+def page(title: str, body: str, lang: str) -> str:
+    return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>{html.escape(title)}</title><style>{CSS}</style></head><body><main>{body}</main></body></html>\n")
 
 
-links = []
-for app, name, *repo in APPS:
-    md = fill(section((PROJ / (repo[0] if repo else app) / "docs/store.md").read_text(encoding="utf-8")))
-    if CONTACT not in md:
-        md += f"\n\nContact · 문의: {CONTACT}"
-    elif "문의" not in md and re.search("[가-힣]", md):
-        md += f"\n\n문의: {CONTACT}"
-    d = HERE / app
-    d.mkdir(exist_ok=True)
-    (d / "privacy.html").write_text(page(f"{name} — Privacy Policy · 개인정보처리방침",
-                                         f"<h1>{html.escape(name)}<br>Privacy Policy · 개인정보처리방침</h1>\n" + to_html(md)), encoding="utf-8")
-    links.append(f'<li><a href="{app}/privacy.html">{html.escape(name)}</a></li>')
-(HERE / "index.html").write_text(page("Privacy policies · 개인정보처리방침",
-    "<h1>Privacy policies · 개인정보처리방침</h1><ul>%s</ul><p>Contact · 문의: %s</p>" % ("".join(links), inline(CONTACT))), encoding="utf-8")
-print("ok", [a[0] for a in APPS])
+def article(app: dict, k: int) -> str:
+    """k = 0 영어, 1 한국어."""
+    name, game = app["name"][k], app.get("game")
+    secs = [(t[k], [p[k] for p in ps]) for t, ps in app["body"]]
+    if app["ads"]:
+        kind, kind_ko, path, *extra = app["ads"]
+        what = "game" if game else "app"
+        if k == 0:
+            paras = [f"The {what} {kind} using Google AdMob. To show and measure ads, Google may process your advertising ID, IP address, approximate location based on the IP address, your interactions with ads and diagnostic information. "
+                     "Google's policy is at https://policies.google.com/technologies/ads"]
+            paras += [e[0] for e in extra]
+            paras.append(f"In the European Economic Area, the United Kingdom and other places where consent is required, the {what} asks for it first. You can change your choice in {path[0]}. You can reset or delete your advertising ID in the Google settings on your device.")
+        else:
+            what = "게임" if game else "앱"
+            paras = [f"이 {what}은 Google AdMob을 이용해 {kind_ko}. 광고를 표시하고 성과를 측정하기 위해 Google이 광고 식별자, IP 주소, IP 주소로 추정한 대략적인 위치, 광고와의 상호작용, 진단 정보를 처리할 수 있습니다. "
+                     "Google의 정책은 https://policies.google.com/technologies/ads 에서 확인할 수 있습니다."]
+            paras += [e[1] for e in extra]
+            paras.append(f"유럽경제지역과 영국 등 동의가 필요한 지역에서는 먼저 동의를 요청합니다. 선택은 {path[1]}에서 바꿀 수 있습니다. 광고 식별자는 기기의 Google 설정에서 재설정하거나 삭제할 수 있습니다.")
+        secs.append((ADS[k], paras))
+    if app.get("children", True):
+        secs.append(("Children", [f"The {'game' if game else 'app'} is not directed at children under 13."]) if k == 0
+                    else ("아동", [f"이 {'게임' if game else '앱'}은 만 13세 미만 아동을 대상으로 하지 않습니다."]))
+    secs.append(("Contact", [CONTACT]) if k == 0 else ("문의", [CONTACT]))
+    head = (f"{name} Privacy Policy", f"Last updated: {UPDATED[0]}") if k == 0 else (f"{name} 개인정보처리방침", f"시행일: {UPDATED[1]}")
+    body = "".join(f"<h2>{inline(t)}</h2>" + "".join(f"<p>{inline(p)}</p>" for p in ps) for t, ps in secs)
+    return f'<article id="{"en" if k == 0 else "ko"}" lang="{"en" if k == 0 else "ko"}"><h1>{inline(head[0])}</h1><p class="date">{head[1]}</p>{body}</article>'
+
+
+def main() -> None:
+    for key, app in APPS.items():
+        order = (1, 0) if app.get("ko_first") else (0, 1)
+        other = '<nav><a href="#en">English</a></nav>' if order[0] else '<nav><a href="#ko">한국어</a></nav>'
+        d = HERE / key
+        d.mkdir(exist_ok=True)
+        title = f"{app['name'][1]} 개인정보처리방침" if order[0] else f"{app['name'][0]} Privacy Policy"
+        (d / "privacy.html").write_text(page(title, other + "".join(article(app, k) for k in order), "ko" if order[0] else "en"), encoding="utf-8")
+    links = "".join(f'<li><a href="{k}/privacy.html">{html.escape(APPS[k]["name"][0], quote=False)}</a></li>' for k in LISTED)
+    (HERE / "index.html").write_text(page("Privacy policies", f"<h1>Privacy policies</h1><ul>{links}</ul><p>{inline(CONTACT)}</p>", "en"), encoding="utf-8")
+    print("ok", len(APPS))
+
+
+if __name__ == "__main__":
+    main()
