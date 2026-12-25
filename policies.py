@@ -29,6 +29,13 @@ def S(title, *paras):
 ADS = ("Advertising", "광고")
 
 APPS = {
+    "baby_sleep_shhh": dict(
+        name=("Baby Sleep Sounds: White Noise", "쉬쉬"), ads=("shows ads", "광고를 표시합니다", SET),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(STORED, ("The last sound you played, the volume, the timer and the theme you chose are stored on your device. They are deleted when you uninstall the app.",
+                         "마지막으로 재생한 소리, 음량, 타이머, 화면 테마는 이용자의 기기에 저장됩니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(PERM, ("The app uses the notification permission to show playback controls while a sound is playing. It does not ask for access to your location, camera, microphone, contacts or files.",
+                       "앱은 소리를 재생하는 동안 재생 단추를 보여 주기 위해 알림 권한을 사용합니다. 위치, 카메라, 마이크, 연락처, 파일 접근 권한은 요청하지 않습니다."))]),
     "dolimpan": dict(
         name=("Spin the Wheel: Decide & Pick", "돌림판"), ads=("shows ads", "광고를 표시합니다", SET),
         body=[S(ACCOUNT, NO_SERVER),
@@ -197,4 +204,4 @@ APPS = {
 }
 
 # 목록에 보일 앱(공개됐거나 심사 중). 나머지도 주소는 살아 있다.
-LISTED = ["dolimpan", "seomyeong", "joyul", "teolgi", "gakdo", "haegil", "ullim", "hosu", "byeotjari", "oreum", "pixlogic", "nagado", "jejari"]
+LISTED = ["baby_sleep_shhh", "dolimpan", "seomyeong", "joyul", "teolgi", "gakdo", "haegil", "ullim", "hosu", "byeotjari", "oreum", "pixlogic", "nagado", "jejari"]
