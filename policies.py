@@ -172,7 +172,7 @@ APPS = {
               S(("Notifications", "알림"), ("Reminders are scheduled on your device, and only if you turn them on.", "다시 찍을 때를 알려 주는 알림은 이용자가 켰을 때만 기기 안에서 예약됩니다.")),
               S(MAIL, SEND_MAIL)]),
     "keuge": dict(
-        name=("Big Print", "큰글씨 돋보기"), ads=("shows a banner ad below the end of the enlarged text", "크게 보여 준 글이 끝난 아래쪽에 배너 광고를 표시합니다", CHOICE, ("Your photos and the text in them are not passed to the advertising SDK.", "광고 SDK에는 사진과 사진 속 글이 전달되지 않습니다.")),
+        name=("Fit to Read", "큰글씨 돋보기"), ads=("shows a banner ad below the end of the enlarged text", "크게 보여 준 글이 끝난 아래쪽에 배너 광고를 표시합니다", CHOICE, ("Your photos and the text in them are not passed to the advertising SDK.", "광고 SDK에는 사진과 사진 속 글이 전달되지 않습니다.")),
         body=[S(ACCOUNT, NO_SERVER),
               S(("Camera and photos", "카메라와 사진"), ("The app uses the camera only while the camera screen is open. It takes a photo when you tap Enlarge or press a volume button.",
                                                        "앱은 카메라 화면이 열려 있는 동안에만 카메라를 사용합니다. 크게 보기를 누르거나 음량 단추를 누르면 사진을 찍습니다."),
