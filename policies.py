@@ -198,7 +198,7 @@ APPS = {
               S(STORED, ("Only your letter size, background and reading speed are stored.", "글씨 크기와 바탕, 읽는 빠르기만 저장합니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
     "yeolssik": dict(
-        name=("Rows of Ten", "사진 개수 세기"), ads=("shows a banner ad below the last row of counted items", "센 물건의 마지막 줄 아래쪽에 배너 광고를 표시합니다", CHOICE, ("Your photos and counts are not passed to the advertising SDK.", "광고 SDK에는 사진과 센 개수가 전달되지 않습니다.")),
+        name=("Rows of Ten", "사진 개수 세기"), ads=("shows a banner ad at the bottom of the results screen", "개수를 보여 주는 화면의 맨 아래에 배너 광고를 표시합니다", CHOICE, ("Your photos and counts are not passed to the advertising SDK.", "광고 SDK에는 사진과 센 개수가 전달되지 않습니다.")),
         body=[S(ACCOUNT, NO_SERVER),
               S(("Camera and photos", "카메라와 사진"), ("The app uses the camera only while the camera screen is open. It takes a photo when you tap Take photo or press a volume button.",
                                                        "앱은 카메라 화면이 열려 있는 동안에만 카메라를 사용합니다. 찍기를 누르거나 음량 단추를 누르면 사진을 찍습니다."),
