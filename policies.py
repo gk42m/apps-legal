@@ -22,6 +22,17 @@ BACKUP = ("If Android backup is turned on, this information may be included in t
           "안드로이드 백업을 켜 두었다면 이 정보가 이용자 본인의 Google 계정 백업에 포함될 수 있습니다.")
 
 
+NO_ACCOUNT = ("The game has no account, and we do not run a server. We do not ask for your name or email address.",
+              "이 게임에는 계정이 없으며, 개발자는 서버를 운영하지 않습니다. 이름이나 이메일 주소를 묻지 않습니다.")
+STATS = ("Usage statistics and crash reports", "사용 통계와 오류 보고")
+GAME_STATS = [
+    ("To find where the game is too hard or stops working, the game uses Google Analytics for Firebase and Firebase Crashlytics. They process how you play (such as how long a run lasted, what you chose and whether you watched an ad), a random ID for this installation, the device model, the Android version, the country estimated from the IP address and, if the game crashes, a crash report.",
+     "어디가 너무 어려운지, 어디에서 멈추는지 찾기 위해 Google의 Firebase Analytics와 Firebase Crashlytics를 사용합니다. 한 판이 얼마나 이어졌는지, 무엇을 골랐는지, 광고를 보았는지 같은 게임 이용 기록과 이 설치에 붙는 임의의 번호, 기기 모델, 안드로이드 버전, IP 주소로 추정한 국가를 처리하며, 게임이 비정상 종료되면 오류 보고도 처리합니다."),
+    ("These are turned off in the European Economic Area, the United Kingdom and other places where consent is required. For how Google handles this data, see https://firebase.google.com/support/privacy",
+     "유럽경제지역과 영국 등 동의가 필요한 지역에서는 이 기능을 켜지 않습니다. Google의 정보 처리 방식은 https://firebase.google.com/support/privacy 에서 확인할 수 있습니다."),
+]
+
+
 def S(title, *paras):
     return title, paras
 
@@ -209,19 +220,25 @@ APPS = {
               S(STORED, ("Your highest floor, current run and settings are stored on your device and are deleted when you uninstall the game.", "가장 높이 오른 층, 진행 중인 판, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "regress_hunter_arcade": dict(
-        name=("Infinite Regress Survival", "무한 회귀로 살아남기"), game=True, ads=None,
-        body=[S(STORED, ("The bosses you have unlocked, your records and your settings are stored on your device and are deleted when you uninstall the game. The game has no account, no server, no ads and no analytics, and it does not use the internet.",
-                         "열린 보스와 기록, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다. 이 게임에는 계정과 서버, 광고, 분석 도구가 없으며 인터넷을 사용하지 않습니다."), BACKUP),
+        name=("Infinite Regress Survival", "무한 회귀로 살아남기"), game=True,
+        ads=("shows rewarded ads only when you choose to watch one to try the next boss early for one day. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 아직 열리지 않은 다음 보스를 하루 동안 미리 만나려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("The bosses you have unlocked, your records and your settings are stored on your device and are deleted when you uninstall the game.", "열린 보스와 기록, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "muhan_passive_arcade": dict(
-        name=("Infinite Passive Survival", "무한 패시브로 살아남기"), game=True, ads=None,
-        body=[S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game. The game has no account, no server, no ads and no analytics, and it does not use the internet.",
-                         "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다. 이 게임에는 계정과 서버, 광고, 분석 도구가 없으며 인터넷을 사용하지 않습니다."), BACKUP),
+        name=("Infinite Passive Survival", "무한 패시브로 살아남기"), game=True,
+        ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "muhan_weapon_arcade": dict(
-        name=("Infinite Weapon Survival", "무한 무기로 살아남기"), game=True, ads=None,
-        body=[S(STORED, ("Your best record and your settings are stored on your device and are deleted when you uninstall the game. The game has no account, no server, no ads and no analytics, and it does not use the internet.",
-                         "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다. 이 게임에는 계정과 서버, 광고, 분석 도구가 없으며 인터넷을 사용하지 않습니다."), BACKUP),
+        name=("Infinite Weapon Survival", "무한 무기로 살아남기"), game=True,
+        ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("Your best record and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "jjakpae": dict(
         name=("Jjakpae", "짝패"), game=True, ads=None, children=False,
