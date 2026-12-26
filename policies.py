@@ -209,17 +209,17 @@ APPS = {
               S(STORED, ("Your highest floor, current run and settings are stored on your device and are deleted when you uninstall the game.", "가장 높이 오른 층, 진행 중인 판, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "regress_hunter_arcade": dict(
-        name=("Regress Arcade", "무한 회귀 아케이드"), game=True, ads=None,
+        name=("Infinite Regress Survival", "무한 회귀로 살아남기"), game=True, ads=None,
         body=[S(STORED, ("The bosses you have unlocked, your records and your settings are stored on your device and are deleted when you uninstall the game. The game has no account, no server, no ads and no analytics, and it does not use the internet.",
                          "열린 보스와 기록, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다. 이 게임에는 계정과 서버, 광고, 분석 도구가 없으며 인터넷을 사용하지 않습니다."), BACKUP),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "muhan_passive_arcade": dict(
-        name=("Passive Arcade", "무한 패시브 아케이드"), game=True, ads=None,
+        name=("Infinite Passive Survival", "무한 패시브로 살아남기"), game=True, ads=None,
         body=[S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game. The game has no account, no server, no ads and no analytics, and it does not use the internet.",
                          "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다. 이 게임에는 계정과 서버, 광고, 분석 도구가 없으며 인터넷을 사용하지 않습니다."), BACKUP),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "muhan_weapon_arcade": dict(
-        name=("Weapon Arcade", "무한 무기 아케이드"), game=True, ads=None,
+        name=("Infinite Weapon Survival", "무한 무기로 살아남기"), game=True, ads=None,
         body=[S(STORED, ("Your best record and your settings are stored on your device and are deleted when you uninstall the game. The game has no account, no server, no ads and no analytics, and it does not use the internet.",
                          "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다. 이 게임에는 계정과 서버, 광고, 분석 도구가 없으며 인터넷을 사용하지 않습니다."), BACKUP),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
