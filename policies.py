@@ -153,10 +153,10 @@ APPS = {
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다.")),
               S(MAIL, SEND_MAIL)]),
     "nagado": dict(
-        name=("산책 날씨 (Walk Weather)", "산책 날씨"), ko_first=True, ads=("shows a banner ad", "배너 광고를 표시합니다", SET, ("The location read by the app is not passed to the advertising SDK.", "앱이 읽은 위치는 광고 SDK에 전달되지 않습니다.")),
+        name=("산책 날씨 (Walk Weather)", "산책 날씨"), ko_first=True, updated=("December 27, 2026", "2026년 12월 27일"), ads=("shows a banner ad", "배너 광고를 표시합니다", SET, ("The location read by the app is not passed to the advertising SDK.", "앱이 읽은 위치는 광고 SDK에 전달되지 않습니다.")),
         body=[S(ACCOUNT, ("The app has no account. We do not collect your personal information or store it on a server.", "이 앱에는 계정이 없습니다. 개발자는 이용자의 개인정보를 수집하거나 서버에 저장하지 않습니다.")),
-              S(("Location", "위치"), ("The app asks for approximate location only when you turn on Current location. The coordinates are used on your device to find the nearest district, monitoring station and playgrounds, and are not sent anywhere.",
-                                      "앱은 이용자가 ‘현재 위치’를 켤 때만 대략적인 위치 권한을 요청합니다. 좌표는 가까운 시군구와 측정소, 놀이터를 찾기 위해 기기 안에서만 사용하며, 기기 밖으로 전송하지 않습니다."),
+              S(("Location", "위치"), ("The app asks for location permission only when you turn on Current location. It requests precise location so that it can pick the right district near a boundary, and it also works if you allow only approximate location. The coordinates are used on your device to find your district, the nearest monitoring station and playgrounds, and are not sent anywhere.",
+                                      "앱은 이용자가 ‘현재 위치’를 켤 때만 위치 권한을 요청합니다. 시군구 경계 가까이에서도 맞는 지역을 고르기 위해 정확한 위치를 요청하며, 대략적인 위치만 허용해도 사용할 수 있습니다. 좌표는 현재 있는 시군구와 가까운 측정소, 놀이터를 찾기 위해 기기 안에서만 사용하며, 기기 밖으로 전송하지 않습니다."),
                 ("The app does not read your location when it is not in use. You can use every feature by choosing a district yourself.",
                  "앱을 사용하지 않을 때는 위치를 읽지 않습니다. 권한을 허용하지 않아도 지역을 직접 골라 모든 기능을 사용할 수 있습니다.")),
               S(("Weather data", "날씨 자료"), ("The app downloads the data file for your district from GitHub Pages, a service of GitHub, Inc. The request contains the district code and, as with any website, your IP address. GitHub handles this information under its own policy: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement",

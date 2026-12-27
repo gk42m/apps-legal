@@ -49,7 +49,8 @@ def article(app: dict, k: int) -> str:
         secs.append(("Children", [f"The {'game' if game else 'app'} is not directed at children under 13."]) if k == 0
                     else ("아동", [f"이 {'게임' if game else '앱'}은 만 13세 미만 아동을 대상으로 하지 않습니다."]))
     secs.append(("Contact", [CONTACT]) if k == 0 else ("문의", [CONTACT]))
-    head = (f"{name} Privacy Policy", f"Last updated: {UPDATED[0]}") if k == 0 else (f"{name} 개인정보처리방침", f"시행일: {UPDATED[1]}")
+    date = app.get("updated", UPDATED)  # 한 앱만 고쳤을 때는 그 앱에만 날짜를 적는다
+    head = (f"{name} Privacy Policy", f"Last updated: {date[0]}") if k == 0 else (f"{name} 개인정보처리방침", f"시행일: {date[1]}")
     body = "".join(f"<h2>{inline(t)}</h2>" + "".join(f"<p>{inline(p)}</p>" for p in ps) for t, ps in secs)
     return f'<article id="{"en" if k == 0 else "ko"}" lang="{"en" if k == 0 else "ko"}"><h1>{inline(head[0])}</h1><p class="date">{head[1]}</p>{body}</article>'
 
