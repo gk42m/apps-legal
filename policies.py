@@ -315,6 +315,13 @@ APPS = {
               S(STORED, ("The nights you have passed and your settings are stored on your device and are deleted when you uninstall the game.", "넘긴 밤의 수와 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
+    "jangnal": dict(
+        name=("Market Day", "장날"), game=True, updated=("December 29, 2026", "2026년 12월 29일"),
+        ads=("shows rewarded ads only when you choose to watch one for a bonus, such as opening the night market or doubling the money of a finished day. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 야시장을 열거나 번 돈을 두 배로 받는 등 덤을 받으려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("Your best day, the days you opened the stall and your settings are stored on your device and are deleted when you uninstall the game.", "가장 많이 번 날과 장사한 날, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
+              S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "jjakpae": dict(
         name=("Jjakpae", "짝패"), game=True, ads=None, children=False,
         body=[S(STORED, ("Game records, settings and saved games are stored on your device and are deleted when you uninstall the game. The game has no account, no ads and no analytics.",
