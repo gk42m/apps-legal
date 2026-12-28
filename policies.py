@@ -302,6 +302,12 @@ APPS = {
               S(("Your words and drawings", "글씨와 그림"), ("The words you type and the pictures you draw are kept only on your device. They are not uploaded.", "이용자가 적은 글씨와 그린 그림은 기기에만 두며 업로드하지 않습니다."), ("When you save, the app adds one picture to your gallery. It cannot see your other photos. When you print, the page goes to the printing service you select on your device.", "저장하면 그림 한 장을 사진첩에 넣습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다. 인쇄하면 이용자가 기기에서 고른 인쇄 서비스로 내용이 전달됩니다.")),
               S(STORED, ("Your last words, drawing and settings are stored on your device. They are deleted when you uninstall the app.", "마지막에 적은 글씨와 그림, 설정을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "silgrim": dict(
+        name=("Thread Portrait", "실 그림"), ads=("shows one banner ad at the bottom", "화면 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your photo is not passed to the advertising SDK.", "광고 SDK에는 이용자가 고른 사진이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your photo", "사진"), ("A photo you choose is opened only on your device to work out the thread. It is not uploaded and the app does not keep a copy. The app cannot see your other photos.", "이용자가 고른 사진은 실의 차례를 계산하기 위해 기기 안에서만 열며, 업로드하지 않고 따로 보관하지도 않습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다."), ("Nail numbers are read by the speech feature of your device. When you print, the page goes to the printing service you select on your device.", "못 번호는 기기에 있는 음성 기능이 읽습니다. 인쇄하면 이용자가 기기에서 고른 인쇄 서비스로 내용이 전달됩니다.")),
+              S(STORED, ("The order of nails, your settings and how far you have wound are stored on your device. They are deleted when you uninstall the app.", "못의 차례와 설정, 어디까지 감았는지를 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "byeolbam": dict(
         name=("Nightfall", "별밤 잠금"), ads=None, children=False, updated=("December 28, 2026", "2026년 12월 28일"),
         body=[S(ACCOUNT, NO_SERVER, ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
