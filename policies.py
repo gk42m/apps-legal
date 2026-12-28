@@ -314,6 +314,12 @@ APPS = {
               S(("Sizes and words", "크기와 글씨"), ("The sizes you enter and the words you write on the box are kept only on your device. They are not uploaded.", "이용자가 넣은 크기와 상자에 적은 글씨는 기기에만 두며 업로드하지 않습니다."), ("When you print, the pages go to the printing service you select on your device.", "인쇄하면 이용자가 기기에서 고른 인쇄 서비스로 내용이 전달됩니다.")),
               S(STORED, ("Your last size, pattern and words are stored on your device. They are deleted when you uninstall the app.", "마지막에 고른 크기와 무늬, 글씨를 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "bingopan": dict(
+        name=("Bingo Sheets", "빙고판"), ads=("shows one banner ad at the bottom", "화면 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your word lists are not passed to the advertising SDK.", "광고 SDK에는 이용자가 적은 낱말이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your words", "낱말"), ("The words and the title you type are kept only on your device. They are not uploaded.", "이용자가 적은 낱말과 제목은 기기에만 두며 업로드하지 않습니다."), ("Words are read by the speech feature of your device. When you print, the pages go to the printing service you select on your device.", "낱말은 기기에 있는 음성 기능이 읽습니다. 인쇄하면 이용자가 기기에서 고른 인쇄 서비스로 내용이 전달됩니다.")),
+              S(STORED, ("Your word list, card settings and the words called so far are stored on your device. They are deleted when you uninstall the app.", "낱말과 판 설정, 지금까지 부른 낱말을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "byeolbam": dict(
         name=("Nightfall", "별밤 잠금"), ads=None, children=False, updated=("December 28, 2026", "2026년 12월 28일"),
         body=[S(ACCOUNT, NO_SERVER, ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
