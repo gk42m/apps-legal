@@ -33,6 +33,15 @@ GAME_STATS = [
 ]
 
 
+RANK = ("Leaderboards and sharing", "순위표와 공유")
+RANK_TXT = [
+    ("The game can show a leaderboard through Google Play Games Services. It does nothing until you press the leaderboard button. If you then sign in, your score and your Play Games name and picture are stored by Google and can be seen by other players. After that, new best scores are sent automatically. You can hide your profile or delete your Play Games data in the settings of the Google Play Games app or your Google account. We do not receive your email address.",
+     "게임은 Google Play 게임즈 서비스를 이용해 순위표를 보여 줄 수 있습니다. 이용자가 순위 단추를 누르기 전에는 아무것도 하지 않습니다. 단추를 눌러 로그인하면 점수와 Play 게임즈 이름, 사진이 Google에 저장되고 다른 이용자에게 보일 수 있습니다. 그 뒤로는 새 최고 기록이 자동으로 전송됩니다. 프로필을 숨기거나 Play 게임즈 데이터를 삭제하려면 Google Play 게임즈 앱의 설정이나 Google 계정에서 할 수 있습니다. 개발자는 이용자의 이메일 주소를 전달받지 않습니다."),
+    ("If you press Share, the game makes a picture of the result screen and opens the share menu of your device. You choose where to send it, and we do not receive it.",
+     "‘공유’를 누르면 게임이 결과 화면을 그림으로 만들고 기기의 공유 창을 엽니다. 어디로 보낼지는 이용자가 고르며, 개발자는 이 그림을 전달받지 않습니다."),
+]
+
+
 def S(title, *paras):
     return title, paras
 
@@ -233,25 +242,39 @@ APPS = {
               S(STORED, ("Your highest floor, current run and settings are stored on your device and are deleted when you uninstall the game.", "가장 높이 오른 층, 진행 중인 판, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "regress_hunter_arcade": dict(
-        name=("Infinite Regress Survival", "무한 회귀로 살아남기"), game=True,
+        name=("Infinite Regress Survival", "무한 회귀로 살아남기"), game=True, updated=("December 28, 2026", "2026년 12월 28일"),
         ads=("shows rewarded ads only when you choose to watch one to try the next boss early for one day. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 아직 열리지 않은 다음 보스를 하루 동안 미리 만나려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
         body=[S(ACCOUNT, NO_ACCOUNT),
               S(STORED, ("The bosses you have unlocked, your records and your settings are stored on your device and are deleted when you uninstall the game.", "열린 보스와 기록, 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
-              S(STATS, *GAME_STATS), S(MAIL, SEND_MAIL),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "muhan_passive_arcade": dict(
-        name=("Infinite Passive Survival", "무한 패시브로 살아남기"), game=True,
+        name=("Infinite Passive Survival", "무한 패시브로 살아남기"), game=True, updated=("December 28, 2026", "2026년 12월 28일"),
         ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
         body=[S(ACCOUNT, NO_ACCOUNT),
               S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
-              S(STATS, *GAME_STATS), S(MAIL, SEND_MAIL),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "muhan_weapon_arcade": dict(
-        name=("Infinite Weapon Survival", "무한 무기로 살아남기"), game=True,
+        name=("Infinite Weapon Survival", "무한 무기로 살아남기"), game=True, updated=("December 28, 2026", "2026년 12월 28일"),
         ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
         body=[S(ACCOUNT, NO_ACCOUNT),
               S(STORED, ("Your best record and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
-              S(STATS, *GAME_STATS), S(MAIL, SEND_MAIL),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
+              S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
+    "muhan_split_arcade": dict(
+        name=("Infinite Split Survival", "무한 분열로 살아남기"), game=True, updated=("December 28, 2026", "2026년 12월 28일"), 
+        ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
+              S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
+    "shh_baby": dict(
+        name=("Shh, Baby Is Asleep", "쉿, 아기 잔다"), game=True, updated=("December 28, 2026", "2026년 12월 28일"), 
+        ads=("shows rewarded ads only when you choose to watch one to continue the night after the baby wakes. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 아기가 깬 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("The nights you have passed and your settings are stored on your device and are deleted when you uninstall the game.", "넘긴 밤의 수와 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "jjakpae": dict(
         name=("Jjakpae", "짝패"), game=True, ads=None, children=False,
