@@ -290,6 +290,12 @@ APPS = {
               S(("Your paintings", "그림"), ("What you paint is kept only on your device. It is not uploaded.", "그린 그림은 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Save to gallery, the app adds one picture to your gallery. It cannot see your other photos.", "사진첩에 저장을 누르면 그림 한 장을 사진첩에 넣습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다.")),
               S(STORED, ("Your current painting and the pot you used last are stored on your device. They are deleted when you uninstall the app.", "그리던 그림과 마지막에 고른 물감을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "orim": dict(
+        name=("Stencil Cut", "스텐실"), ads=("shows one banner ad below the buttons", "단추 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your words and photos are not passed to the advertising SDK.", "광고 SDK에는 이용자가 적은 글씨와 고른 사진이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your words and photos", "글씨와 사진"), ("A photo you choose is opened only on your device to make the stencil. It is not uploaded, and the app cannot see your other photos.", "이용자가 고른 사진은 스텐실을 만들기 위해 기기 안에서만 열며 업로드하지 않습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다."), ("When you save, the app adds one picture to your gallery or writes one file where you choose. When you print, the page goes to the printing service you select on your device.", "저장하면 그림 한 장을 사진첩에 넣거나, 이용자가 고른 자리에 파일 하나를 만듭니다. 인쇄하면 이용자가 기기에서 고른 인쇄 서비스로 내용이 전달됩니다.")),
+              S(STORED, ("The words you typed and your last settings are stored on your device. They are deleted when you uninstall the app.", "적은 글씨와 마지막 설정을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "byeolbam": dict(
         name=("Nightfall", "별밤 잠금"), ads=None, children=False, updated=("December 28, 2026", "2026년 12월 28일"),
         body=[S(ACCOUNT, NO_SERVER, ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
