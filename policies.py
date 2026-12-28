@@ -22,6 +22,9 @@ BACKUP = ("If Android backup is turned on, this information may be included in t
           "안드로이드 백업을 켜 두었다면 이 정보가 이용자 본인의 Google 계정 백업에 포함될 수 있습니다.")
 
 
+NO_NET = ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
+          "이 앱은 인터넷 권한이 없어 휴대전화의 정보를 어디에도 보낼 수 없습니다. 광고와 인앱 결제도 없습니다.")
+
 NO_ACCOUNT = ("The game has no account, and we do not run a server. We do not ask for your name or email address.",
               "이 게임에는 계정이 없으며, 개발자는 서버를 운영하지 않습니다. 이름이나 이메일 주소를 묻지 않습니다.")
 STATS = ("Usage statistics and crash reports", "사용 통계와 오류 보고")
@@ -218,6 +221,74 @@ APPS = {
               S(("Counting", "개수 세기"), ("Counting happens entirely on your device. The app does not send your photos or counts anywhere.",
                                          "개수를 세는 일은 모두 이용자의 기기 안에서 이루어집니다. 사진과 센 개수를 어디에도 보내지 않습니다.")),
               S(STORED, ("The app does not store your counts.", "센 개수는 저장하지 않습니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "hwakseong": dict(
+        name=("Holler", "확성기"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("What you say is not passed to the advertising SDK.", "광고 SDK에는 말한 소리가 전달되지 않습니다.")), updated=("December 28, 2026", "2026년 12월 28일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Microphone", "마이크"), ("The app listens only while you hold the circle. What you say is kept in memory so it can be played back, is never saved to a file, and is gone when you say something new or close the app.",
+                                         "앱은 동그라미를 누르고 있는 동안에만 마이크로 소리를 듣습니다. 말한 소리는 다시 울리기 위해 메모리에만 두고 파일로 저장하지 않으며, 새로 말하거나 앱을 닫으면 사라집니다."),
+                ("Your voice is not sent anywhere.", "말한 소리를 어디에도 보내지 않습니다.")),
+              S(STORED, ("While it plays, the app remembers your previous volume so it can be put back. Nothing else is stored.",
+                         "울리는 동안 원래 소리 크기를 기억했다가 되돌립니다. 그 밖에 저장하는 것은 없습니다.")),
+              S(MAIL, SEND_MAIL)]),
+    "chotbul": dict(
+        name=("Blow Out", "생일 촛불"), ads=("shows one banner ad at the bottom of the screen where you choose the age. No ad is shown while the candles are lit", "나이를 고르는 화면 맨 아래에 배너 광고 하나를 표시합니다. 초에 불이 켜진 동안에는 광고를 표시하지 않습니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Sound from the microphone is not passed to the advertising SDK.", "광고 SDK에는 마이크로 들은 소리가 전달되지 않습니다.")), updated=("December 28, 2026", "2026년 12월 28일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Microphone", "마이크"), ("The app uses the microphone only while the candles are lit, to feel how hard you blow. The sound is checked moment by moment on your phone and is never saved or sent. The microphone closes when the candles are out or you leave the app.",
+                                         "앱은 초에 불이 켜진 동안에만 얼마나 세게 부는지 알기 위해 마이크를 사용합니다. 소리는 휴대전화 안에서 그때그때 확인할 뿐 저장하거나 보내지 않습니다. 초가 모두 꺼지거나 앱을 벗어나면 마이크를 닫습니다."),
+                ("If you do not allow the microphone, you can still put out the flames by swiping across them.", "마이크를 허용하지 않아도 불꽃을 손으로 쓸어 끌 수 있습니다.")),
+              S(STORED, ("Only the age you chose last is stored on your device. It is deleted when you uninstall the app.", "마지막에 고른 나이만 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "eumpiri": dict(
+        name=("Puff", "음 피리"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Sound from the microphone is not passed to the advertising SDK.", "광고 SDK에는 마이크로 들은 소리가 전달되지 않습니다.")), updated=("December 28, 2026", "2026년 12월 28일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Microphone", "마이크"), ("The microphone is used only when you turn on Blow to play, and only while the app is on screen. The app checks moment by moment whether you are blowing and how hard. The sound is never saved or sent.",
+                                         "불어서 내기를 켰을 때만, 앱이 화면에 떠 있는 동안에만 마이크를 사용합니다. 숨을 불고 있는지와 그 세기를 그때그때 확인할 뿐 소리를 저장하거나 보내지 않습니다."),
+                ("If you leave it off, you can play every note with your finger.", "켜지 않아도 모든 음을 손가락으로 낼 수 있습니다.")),
+              S(STORED, ("Your last note, octave, tuning reference and the Blow to play setting are stored on your device. They are deleted when you uninstall the app.", "마지막에 고른 음과 옥타브, 기준음, 불어서 내기 설정을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "chilpan": dict(
+        name=("Chalky", "칠판"), ads=("shows one banner ad below the chalk tray", "분필통 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your drawings are not passed to the advertising SDK.", "광고 SDK에는 이용자가 그린 것이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your board", "칠판"), ("What you write and draw is kept only on your device. It is not uploaded.", "쓰고 그린 것은 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Save to gallery, the app adds one picture of the board to your gallery. It cannot see your other photos.", "사진첩에 저장을 누르면 판을 그림 한 장으로 사진첩에 넣습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다.")),
+              S(STORED, ("The board and your last chalk, lines and board color are stored on your device. They are deleted when you uninstall the app.", "칠판에 남은 그림과 마지막에 쓴 분필, 줄, 판 색을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "morae": dict(
+        name=("Rake", "모래 정원"), ads=("shows one banner ad at the bottom, below the tools", "도구 아래 맨 밑에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your garden is not passed to the advertising SDK.", "광고 SDK에는 이용자가 만든 정원이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your garden", "정원"), ("The garden is kept only on your device. It is not uploaded.", "정원은 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Save to gallery, the app adds one picture of the garden to your gallery. It cannot see your other photos.", "사진첩에 저장을 누르면 정원을 그림 한 장으로 사진첩에 넣습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다.")),
+              S(STORED, ("The garden, the stones, the position of the sun and your tool and sound settings are stored on your device. They are deleted when you uninstall the app.", "모래와 돌, 해의 위치, 도구와 소리 설정을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "topni": dict(
+        name=("Cogdraw", "톱니 그림"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your drawings are not passed to the advertising SDK.", "광고 SDK에는 이용자가 그린 것이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your drawings", "그림"), ("Your drawing is kept only on your device. It is not uploaded.", "그린 그림은 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Save to gallery, the app adds one picture to your gallery. It cannot see your other photos.", "사진첩에 저장을 누르면 그림 한 장을 사진첩에 넣습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다.")),
+              S(STORED, ("Your current sheet and your last wheel, pen and paper are stored on your device. They are deleted when you uninstall the app.", "그리던 종이와 마지막에 고른 바퀴, 펜, 종이를 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "orgel": dict(
+        name=("Punchbox", "오르골"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your strips are not passed to the advertising SDK.", "광고 SDK에는 이용자가 만든 종이띠가 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your strips", "종이띠"), ("The strips you punch and the names you give them are kept only on your device. They are not uploaded.", "구멍을 뚫은 종이띠와 붙인 이름은 이용자의 기기에만 두며 업로드하지 않습니다.")),
+              S(STORED, ("Your strips and the one you opened last are stored on your device. They are deleted when you uninstall the app.", "종이띠와 마지막에 연 것을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "exactly": dict(
+        name=("Exactly", "실제 크기 인쇄"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your photos are not passed to the advertising SDK.", "광고 SDK에는 이용자의 사진이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Photos", "사진"), ("You choose photos in the system photo picker, and the app can read only those photos. Copies are kept in temporary storage while you work and are cleared the next time the app starts.", "사진은 시스템 사진 선택 화면에서 고르며, 앱은 이용자가 고른 사진만 읽을 수 있습니다. 작업하는 동안 임시로 복사해 두고 앱을 다시 켤 때 비웁니다."), ("The app does not upload your photos. When you print, the pages go to the printer or print service you choose in Android's print window. When you save a PDF, you choose where it goes.", "앱은 사진을 업로드하지 않습니다. 인쇄하면 안드로이드 인쇄 창에서 고른 프린터나 인쇄 서비스로 전달되며, PDF로 저장할 때는 저장할 곳을 이용자가 정합니다.")),
+              S(STORED, ("Your paper size, unit, cut mark setting and printer correction are stored on your device. They are deleted when you uninstall the app.", "종이 크기, 단위, 자르는 표시 설정, 프린터 보정값을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "ocarina": dict(
+        name=("Clay", "흙피리"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Sound from the microphone is not passed to the advertising SDK.", "광고 SDK에는 마이크로 들은 소리가 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Microphone", "마이크"), ("The microphone is used only while Blow is selected and the app is on screen. The app checks moment by moment whether you are blowing and how hard. The sound is never saved or sent.", "불어서를 고르고 앱이 화면에 떠 있는 동안에만 마이크를 사용합니다. 숨을 불고 있는지와 그 세기를 그때그때 확인할 뿐 소리를 저장하거나 보내지 않습니다."), ("You can play by touch without allowing the microphone.", "마이크를 허용하지 않아도 손으로 연주할 수 있습니다.")),
+              S(("Motion sensor", "움직임 감지기"), ("The app reads how the phone is tilted to add vibrato. This is used only for the sound and is not stored.", "소리에 떨림을 넣기 위해 휴대전화가 기울어진 정도를 읽습니다. 소리를 내는 데에만 쓰며 저장하지 않습니다.")),
+              S(STORED, ("Your ocarina size, the tune you chose last and how you play are stored on your device. They are deleted when you uninstall the app.", "피리의 크기와 마지막에 고른 곡, 연주 방법을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
+    "jimul": dict(
+        name=("Smudge", "손가락 물감"), ads=("shows one banner ad below the paint pots", "물감 통 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your paintings are not passed to the advertising SDK.", "광고 SDK에는 이용자가 그린 것이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your paintings", "그림"), ("What you paint is kept only on your device. It is not uploaded.", "그린 그림은 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Save to gallery, the app adds one picture to your gallery. It cannot see your other photos.", "사진첩에 저장을 누르면 그림 한 장을 사진첩에 넣습니다. 앱은 이용자의 다른 사진을 볼 수 없습니다.")),
+              S(STORED, ("Your current painting and the pot you used last are stored on your device. They are deleted when you uninstall the app.", "그리던 그림과 마지막에 고른 물감을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
     "byeolbam": dict(
         name=("Nightfall", "별밤 잠금"), ads=None, children=False, updated=("December 28, 2026", "2026년 12월 28일"),
