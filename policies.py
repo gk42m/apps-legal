@@ -415,6 +415,27 @@ APPS = {
               S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
               S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
+    "muhan_reflect": dict(
+        name=("Infinite Reflect Survival", "무한 반사로 살아남기"), game=True, updated=("December 30, 2026", "2026년 12월 30일"), 
+        ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
+              S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
+    "muhan_gravity": dict(
+        name=("Infinite Gravity Survival", "무한 중력으로 살아남기"), game=True, updated=("December 30, 2026", "2026년 12월 30일"), 
+        ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
+              S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
+    "muhan_absorb": dict(
+        name=("Infinite Absorb Survival", "무한 흡수로 살아남기"), game=True, updated=("December 30, 2026", "2026년 12월 30일"), 
+        ads=("shows rewarded ads only when you choose to watch one to continue from where you fell. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 쓰러진 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
+        body=[S(ACCOUNT, NO_ACCOUNT),
+              S(STORED, ("Your best time and your settings are stored on your device and are deleted when you uninstall the game.", "최고 기록과 설정은 이용자의 기기에 저장되며, 게임을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(STATS, *GAME_STATS), S(RANK, *RANK_TXT), S(MAIL, SEND_MAIL),
+              S(("Purchases", "결제"), ("There are no in-app purchases.", "인앱 결제는 없습니다."))]),
     "shh_baby": dict(
         name=("Shh, Baby Is Asleep", "쉿, 아기 잔다"), game=True, updated=("December 28, 2026", "2026년 12월 28일"), 
         ads=("shows rewarded ads only when you choose to watch one to continue the night after the baby wakes. There are no banner or interstitial ads. The game shows these ads", "보상형 광고만 표시합니다. 아기가 깬 자리에서 이어 하려고 이용자가 직접 선택했을 때만 나오며, 배너 광고와 전면 광고는 없습니다", ("About > Ad privacy choices", "정보의 ‘광고 개인정보 선택’")),
