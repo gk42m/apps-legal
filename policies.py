@@ -320,6 +320,12 @@ APPS = {
               S(("Your words", "낱말"), ("The words and the title you type are kept only on your device. They are not uploaded.", "이용자가 적은 낱말과 제목은 기기에만 두며 업로드하지 않습니다."), ("Words are read by the speech feature of your device. When you print, the pages go to the printing service you select on your device.", "낱말은 기기에 있는 음성 기능이 읽습니다. 인쇄하면 이용자가 기기에서 고른 인쇄 서비스로 내용이 전달됩니다.")),
               S(STORED, ("Your word list, card settings and the words called so far are stored on your device. They are deleted when you uninstall the app.", "낱말과 판 설정, 지금까지 부른 낱말을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "yuribyeong": dict(
+        name=("Year in a Jar", "병 속의 일 년"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다", ("About > Ad choices", "앱 정보의 ‘광고 선택’"), ("Your jars are not passed to the advertising SDK.", "광고 SDK에는 이용자가 만든 병이 전달되지 않습니다.")), updated=("December 29, 2026", "2026년 12월 29일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Your jars", "병"), ("The jars you fill, the plants in them and the sizes you enter are kept only on your device. They are not uploaded.", "채운 병과 심은 식물, 입력한 병 크기는 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Share as text, the app hands your shopping list to Android's share window, and it goes only to the app you choose there.", "글로 보내기를 누르면 준비물 목록을 안드로이드 공유 창에 넘기며, 이용자가 그 창에서 고른 앱으로만 전달됩니다.")),
+              S(STORED, ("Your three jars and the one you opened last are stored on your device. They are deleted when you uninstall the app.", "병 셋과 마지막에 연 병을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "byeolbam": dict(
         name=("Nightfall", "별밤 잠금"), ads=None, children=False, updated=("December 28, 2026", "2026년 12월 28일"),
         body=[S(ACCOUNT, NO_SERVER, ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
