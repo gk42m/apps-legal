@@ -326,6 +326,15 @@ APPS = {
               S(("Your jars", "병"), ("The jars you fill, the plants in them and the sizes you enter are kept only on your device. They are not uploaded.", "채운 병과 심은 식물, 입력한 병 크기는 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Share as text, the app hands your shopping list to Android's share window, and it goes only to the app you choose there.", "글로 보내기를 누르면 준비물 목록을 안드로이드 공유 창에 넘기며, 이용자가 그 창에서 고른 앱으로만 전달됩니다.")),
               S(STORED, ("Your three jars and the one you opened last are stored on your device. They are deleted when you uninstall the app.", "병 셋과 마지막에 연 병을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "bamnun": dict(
+        name=("Red Flashlight", "붉은 손전등"), ads=None, updated=("January 1, 2027", "2027년 1월 1일"),
+        body=[S(ACCOUNT, NO_SERVER, ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
+                                     "이 앱은 인터넷 권한이 없어 휴대전화의 정보를 어디에도 보낼 수 없습니다. 광고와 인앱 결제도 없습니다.")),
+              S(("Light sensor", "빛 센서"), ("The app reads how bright it is around the phone to estimate how used to the dark your eyes are. The readings are used on the screen and are not recorded. The camera is not used.",
+                                          "눈이 어둠에 얼마나 익었는지 어림하기 위해 휴대전화 주위의 밝기를 읽습니다. 읽은 값은 화면에만 쓰고 기록하지 않습니다. 카메라는 사용하지 않습니다.")),
+              S(STORED, ("The lamp brightness you set and the result of the light sensor check are stored on your device. They are deleted when you uninstall the app.",
+                         "정한 등 밝기와 빛 센서 확인 결과를 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "byeolbam": dict(
         name=("Nightfall", "별밤 잠금"), ads=None, children=False, updated=("December 28, 2026", "2026년 12월 28일"),
         body=[S(ACCOUNT, NO_SERVER, ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
