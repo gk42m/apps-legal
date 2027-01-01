@@ -326,6 +326,17 @@ APPS = {
               S(("Your jars", "병"), ("The jars you fill, the plants in them and the sizes you enter are kept only on your device. They are not uploaded.", "채운 병과 심은 식물, 입력한 병 크기는 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Share as text, the app hands your shopping list to Android's share window, and it goes only to the app you choose there.", "글로 보내기를 누르면 준비물 목록을 안드로이드 공유 창에 넘기며, 이용자가 그 창에서 고른 앱으로만 전달됩니다.")),
               S(STORED, ("Your three jars and the one you opened last are stored on your device. They are deleted when you uninstall the app.", "병 셋과 마지막에 연 병을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "gabang": dict(
+        name=("There and Back", "여행 짐 싸기"), ads=("shows one banner ad on the screen that lists your trips", "여행 가방 목록 화면에 배너 광고 하나를 표시합니다",
+             ("About > Ad privacy choices", "‘앱 정보’의 ‘광고 개인정보 설정’"),
+             ("There are no ads while you pack or walk the room.", "짐을 싸거나 방을 도는 화면에는 광고가 없습니다."),
+             ("Trip names, dates and items are not passed to the advertising SDK.", "여행 이름과 날짜, 짐은 광고 SDK에 전달되지 않습니다.")), updated=("January 1, 2027", "2027년 1월 1일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Notifications", "알림"), ("If you pick the day you come home and allow notifications, the app reminds you once that morning.",
+                                        "돌아오는 날을 고르고 알림을 허용하면 그날 아침에 한 번 알려 드립니다.")),
+              S(STORED, ("Trip names, the day you come home and the items you pack are stored on your device. They are deleted when you uninstall the app.",
+                         "여행 이름과 돌아오는 날, 챙긴 짐을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "gyoche": dict(
         name=("Worn Out", "교체 주기 알림"), ads=("shows one banner ad at the bottom of the screen", "화면 맨 아래에 배너 광고 하나를 표시합니다",
              ("About > Ad privacy choices", "‘앱 정보’의 ‘광고 개인정보 설정’"),
