@@ -326,6 +326,15 @@ APPS = {
               S(("Your jars", "병"), ("The jars you fill, the plants in them and the sizes you enter are kept only on your device. They are not uploaded.", "채운 병과 심은 식물, 입력한 병 크기는 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Share as text, the app hands your shopping list to Android's share window, and it goes only to the app you choose there.", "글로 보내기를 누르면 준비물 목록을 안드로이드 공유 창에 넘기며, 이용자가 그 창에서 고른 앱으로만 전달됩니다.")),
               S(STORED, ("Your three jars and the one you opened last are stored on your device. They are deleted when you uninstall the app.", "병 셋과 마지막에 연 병을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "charye": dict(
+        name=("Turn Clock", "보드게임 타이머"), ads=("shows a banner ad while the game is paused and on the People screen", "쉬는 동안과 사람 화면에 배너 광고를 표시합니다",
+             ("People > Ad privacy choices", "‘사람’의 ‘광고 개인정보 설정’"),
+             ("There are no ads while a game is running.", "놀이가 진행되는 동안에는 광고가 없습니다."),
+             ("Names and times are not passed to the advertising SDK.", "이름과 시간은 광고 SDK에 전달되지 않습니다.")), updated=("January 1, 2027", "2027년 1월 1일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(STORED, ("The names you type, the bell setting and the times of the current game are stored on your device. They are deleted when you uninstall the app.",
+                         "적은 이름, 종 설정, 지금 판에서 잰 시간을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "gulrim": dict(
         name=("Roll Tape Measure", "굴려 재는 줄자"), ads=("shows one banner ad at the bottom of the first screen", "첫 화면 맨 아래에 배너 광고 하나를 표시합니다",
              ("More exact > Ad privacy choices", "‘더 정확하게’의 ‘광고 개인정보 설정’"),
