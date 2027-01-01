@@ -326,6 +326,17 @@ APPS = {
               S(("Your jars", "병"), ("The jars you fill, the plants in them and the sizes you enter are kept only on your device. They are not uploaded.", "채운 병과 심은 식물, 입력한 병 크기는 이용자의 기기에만 두며 업로드하지 않습니다."), ("When you tap Share as text, the app hands your shopping list to Android's share window, and it goes only to the app you choose there.", "글로 보내기를 누르면 준비물 목록을 안드로이드 공유 창에 넘기며, 이용자가 그 창에서 고른 앱으로만 전달됩니다.")),
               S(STORED, ("Your three jars and the one you opened last are stored on your device. They are deleted when you uninstall the app.", "병 셋과 마지막에 연 병을 이용자의 기기에 저장하며, 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "gulrim": dict(
+        name=("Roll Tape Measure", "굴려 재는 줄자"), ads=("shows one banner ad at the bottom of the first screen", "첫 화면 맨 아래에 배너 광고 하나를 표시합니다",
+             ("More exact > Ad privacy choices", "‘더 정확하게’의 ‘광고 개인정보 설정’"),
+             ("There are no ads on the measuring screen.", "길이를 재는 화면에는 광고가 없습니다."),
+             ("The lengths you measure are not passed to the advertising SDK.", "잰 길이는 광고 SDK에 전달되지 않습니다.")), updated=("January 1, 2027", "2027년 1월 1일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(("Tilt sensor", "기울기 센서"), ("The app reads how the phone is turned to count each roll. The readings are used while you measure and are not recorded. The camera and location are not used.",
+                                            "폰이 몇 번 굴렀는지 세기 위해 휴대전화가 기운 방향을 읽습니다. 읽은 값은 재는 동안에만 쓰고 기록하지 않습니다. 카메라와 위치는 사용하지 않습니다.")),
+              S(STORED, ("The last 20 lengths, the phone size and the unit you chose are stored on your device. They are deleted when you uninstall the app.",
+                         "최근에 잰 길이 20개, 폰의 크기, 고른 단위를 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "bamnun": dict(
         name=("Red Flashlight", "붉은 손전등"), ads=None, updated=("January 1, 2027", "2027년 1월 1일"),
         body=[S(ACCOUNT, NO_SERVER, ("The app does not have the internet permission, so it cannot send anything from your phone. It shows no ads and has no in-app purchases.",
