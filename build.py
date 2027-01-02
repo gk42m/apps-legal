@@ -33,19 +33,23 @@ def article(app: dict, k: int) -> str:
     if app["ads"]:
         kind, kind_ko, path, *extra = app["ads"]
         what = "game" if game else "app"
+        kid = app.get("kid")  # 아이가 함께 쓰는 앱: 광고 식별자를 쓰지 않는다
         if k == 0:
-            paras = [f"The {what} {kind} using Google AdMob. To show and measure ads, Google may process your advertising ID, IP address, approximate location based on the IP address, your interactions with ads and diagnostic information. "
+            paras = [f"The {what} {kind} using Google AdMob. To show and measure ads, Google may process your {'' if kid else 'advertising ID, '}IP address, approximate location based on the IP address, your interactions with ads and diagnostic information. "
                      "Google's policy is at https://policies.google.com/technologies/ads"]
             paras += [e[0] for e in extra]
-            paras.append(f"In the European Economic Area, the United Kingdom and other places where consent is required, the {what} asks for it first. You can change your choice in {path[0]}. You can reset or delete your advertising ID in the Google settings on your device.")
+            paras.append(f"In the European Economic Area, the United Kingdom and other places where consent is required, the {what} asks for it first. You can change your choice in {path[0]}." + ("" if kid else " You can reset or delete your advertising ID in the Google settings on your device."))
         else:
             what = "게임" if game else "앱"
-            paras = [f"이 {what}은 Google AdMob을 이용해 {kind_ko}. 광고를 표시하고 성과를 측정하기 위해 Google이 광고 식별자, IP 주소, IP 주소로 추정한 대략적인 위치, 광고와의 상호작용, 진단 정보를 처리할 수 있습니다. "
+            paras = [f"이 {what}은 Google AdMob을 이용해 {kind_ko}. 광고를 표시하고 성과를 측정하기 위해 Google이 {'' if kid else '광고 식별자, '}IP 주소, IP 주소로 추정한 대략적인 위치, 광고와의 상호작용, 진단 정보를 처리할 수 있습니다. "
                      "Google의 정책은 https://policies.google.com/technologies/ads 에서 확인할 수 있습니다."]
             paras += [e[1] for e in extra]
-            paras.append(f"유럽경제지역과 영국 등 동의가 필요한 지역에서는 먼저 동의를 요청합니다. 선택은 {path[1]}에서 바꿀 수 있습니다. 광고 식별자는 기기의 Google 설정에서 재설정하거나 삭제할 수 있습니다.")
+            paras.append(f"유럽경제지역과 영국 등 동의가 필요한 지역에서는 먼저 동의를 요청합니다. 선택은 {path[1]}에서 바꿀 수 있습니다." + ("" if kid else " 광고 식별자는 기기의 Google 설정에서 재설정하거나 삭제할 수 있습니다."))
         secs.append((ADS[k], paras))
-    if app.get("children", True):
+    if app.get("kid"):
+        secs.append(("Children", ["Children may use this app together with a parent or guardian. The app does not ask for a child's name, photo, voice or location, and we do not collect personal information from children."]) if k == 0
+                    else ("아동", ["부모나 보호자와 아이가 함께 쓰는 앱입니다. 아이의 이름, 사진, 목소리, 위치를 묻지 않으며, 개발자는 아이의 개인정보를 수집하지 않습니다."]))
+    elif app.get("children", True):
         secs.append(("Children", [f"The {'game' if game else 'app'} is not directed at children under 13."]) if k == 0
                     else ("아동", [f"이 {'게임' if game else '앱'}은 만 13세 미만 아동을 대상으로 하지 않습니다."]))
     secs.append(("Contact", [CONTACT]) if k == 0 else ("문의", [CONTACT]))
