@@ -356,7 +356,7 @@ APPS = {
                          "적은 이름과 단수, 실 색, 무늬, 잊지 말 일을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
     "balpyo": dict(
-        name=("Speech Timer", "발표 타이머"), ads=("shows one banner ad below the timer before you start. There are no ads while you are speaking", "시작하기 전 화면 아래에 배너 광고 하나를 표시합니다. 발표 중에는 광고가 없습니다",
+        name=("Speech Timer", "발표 타이머"), ads=("shows one banner ad below the timer before you start, and none while you are speaking,", "시작하기 전 화면 아래에 배너 광고 하나를 표시합니다. 발표 중에는 광고가 없습니다",
              ("Settings > Ad privacy choices", "‘설정’의 ‘광고 개인정보 설정’"),
              ("The names and times of your talks are not passed to the advertising SDK.", "발표 이름과 시간은 광고 SDK에 전달되지 않습니다.")), updated=("January 2, 2027", "2027년 1월 2일"),
         body=[S(ACCOUNT, NO_SERVER),
@@ -365,7 +365,7 @@ APPS = {
                          "적은 대목의 이름과 길이, 지난번에 걸린 시간을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
     "gyeolseon": dict(
-        name=("Race Stopwatch", "달리기 스톱워치"), ads=("shows one banner ad on the start screen and the list of past races. There are no ads while you are timing", "준비 화면과 지난 경주 목록 아래에 배너 광고 하나를 표시합니다. 재는 동안에는 광고가 없습니다",
+        name=("Race Stopwatch", "달리기 스톱워치"), ads=("shows one banner ad on the start screen and the list of past races, and none while you are timing,", "준비 화면과 지난 경주 목록 아래에 배너 광고 하나를 표시합니다. 재는 동안에는 광고가 없습니다",
              ("About > Ad privacy choices", "‘앱 정보’의 ‘광고 개인정보 설정’"),
              ("Names and times are not passed to the advertising SDK.", "이름과 기록은 광고 SDK에 전달되지 않습니다.")), updated=("January 2, 2027", "2027년 1월 2일"),
         body=[S(ACCOUNT, NO_SERVER),
