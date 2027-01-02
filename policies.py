@@ -372,6 +372,15 @@ APPS = {
               S(STORED, ("The lists you enter, the last score and the settings are stored on your device. They are deleted when you uninstall the app.",
                          "적은 급수표와 지난 점수, 설정을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "hanpyeon": dict(
+        name=("Poem of the Day", "오늘의 시"), ads=("shows one banner ad below the poem", "시 아래에 배너 광고 하나를 표시합니다",
+             ("the end of the Collection page (모음) > Ad privacy choices", "‘모음’ 아래쪽의 ‘광고 개인정보 설정’"),
+             ("Which poems you read or keep is not passed to the advertising SDK.", "읽거나 접어 둔 시는 광고 SDK에 전달되지 않습니다.")), updated=("January 2, 2027", "2027년 1월 2일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(STORED, ("The poems you keep, the paper color and the text size are stored on your device. They are deleted when you uninstall the app.",
+                         "접어 둔 시와 종이 색, 글자 크기를 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(("Sharing a poem", "시 보내기"), ("When you choose to share, the app makes a picture of the poem and hands it to the app you pick. The developer does not receive it.", "이용자가 ‘보내기’를 누르면 시를 그림으로 만들어 이용자가 고른 앱에 건넵니다. 개발자는 받지 않습니다.")),
+              S(MAIL, SEND_MAIL)]),
     "changmun": dict(
         name=("World Clock", "세계 시계"), ads=("shows one banner ad below the house", "집 아래에 배너 광고 하나를 표시합니다",
              ("Settings > Ad privacy choices", "‘설정’의 ‘광고 개인정보 설정’"),
