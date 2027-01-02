@@ -372,6 +372,18 @@ APPS = {
               S(STORED, ("The lists you enter, the last score and the settings are stored on your device. They are deleted when you uninstall the app.",
                          "적은 급수표와 지난 점수, 설정을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "byeokdal": dict(
+        name=("Big Lunar Calendar", "큰글씨 달력"), ads=("shows one banner ad below the calendar", "달력 아래에 배너 광고 하나를 표시합니다",
+             ("More (더 보기) > Ad privacy choices", "‘더 보기’의 ‘광고 개인정보 설정’"),
+             ("The dates and names you enter or receive are not passed to the advertising SDK.", "적거나 받은 날과 이름은 광고 SDK에 전달되지 않습니다.")), updated=("January 3, 2027", "2027년 1월 3일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(STORED, ("The dates you enter or receive, their names and times, and the name you send them under are stored on your device. They are deleted when you uninstall the app.",
+                         "적거나 받은 날과 그 이름, 시각, 보내는 사람 이름을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(("Sending dates to family", "가족에게 날 보내기"),
+                ("When you send a date, the app makes a message with a link and hands it to the app you pick, such as KakaoTalk or text messages. The date is written inside the link, after the # sign. That part of a link is not sent to the web server when the link is opened, and the developer does not receive it. Anyone who has the message can read the date, so send it only to people you trust.",
+                 "날을 보내면 링크가 든 글을 만들어 카카오톡이나 문자처럼 이용자가 고른 앱에 건넵니다. 날의 내용은 링크의 # 뒤에 적혀 있습니다. 이 부분은 링크를 열 때 웹 서버로 전송되지 않으며 개발자는 받지 않습니다. 글을 받은 사람은 누구나 내용을 읽을 수 있으므로 믿는 사람에게만 보내시기 바랍니다."),
+                ("A date you receive is added to the calendar only after you press the button to add it.", "받은 날은 이용자가 ‘넣기’를 눌러야만 달력에 들어갑니다.")),
+              S(MAIL, SEND_MAIL)]),
     "hanpyeon": dict(
         name=("Poem of the Day", "오늘의 시"), ads=("shows one banner ad below the poem", "시 아래에 배너 광고 하나를 표시합니다",
              ("the end of the Collection page (모음) > Ad privacy choices", "‘모음’ 아래쪽의 ‘광고 개인정보 설정’"),
