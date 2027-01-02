@@ -372,6 +372,14 @@ APPS = {
               S(STORED, ("The lists you enter, the last score and the settings are stored on your device. They are deleted when you uninstall the app.",
                          "적은 급수표와 지난 점수, 설정을 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
               S(MAIL, SEND_MAIL)]),
+    "duja": dict(
+        name=("Unit Converter", "단위 변환"), ads=("shows one banner ad below the rulers", "자 아래에 배너 광고 하나를 표시합니다",
+             ("Rulers and settings > Ad privacy choices", "‘자 정리와 설정’의 ‘광고 개인정보 설정’"),
+             ("The numbers you convert are not passed to the advertising SDK.", "변환한 숫자는 광고 SDK에 전달되지 않습니다.")), updated=("January 2, 2027", "2027년 1월 2일"),
+        body=[S(ACCOUNT, NO_SERVER),
+              S(STORED, ("The pairs of units you keep and the last number on each pair are stored on your device. They are deleted when you uninstall the app.",
+                         "골라 둔 단위 쌍과 쌍마다 마지막으로 본 숫자를 이용자의 기기에 저장합니다. 앱을 삭제하면 함께 삭제됩니다."), BACKUP),
+              S(MAIL, SEND_MAIL)]),
     "dansu": dict(
         name=("Row Counter", "단수 카운터"), ads=("shows one banner ad below the fabric", "편물 아래에 배너 광고 하나를 표시합니다",
              ("Settings > Ad privacy choices", "‘설정’의 ‘광고 개인정보 설정’"),
